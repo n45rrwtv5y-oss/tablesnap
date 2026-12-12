@@ -29,7 +29,6 @@ nav.main a:hover { color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn.primary:hover { filter: brightness(1.08); }
 .btn.make { background: #6d28d9; border-color: #6d28d9; color: #fff; }
-.btn.n8n { background: #ea4b71; border-color: #ea4b71; color: #fff; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
 .btn.sm { padding: 6px 12px; font-size: 14px; }
 
@@ -72,9 +71,9 @@ section.block h3 { margin: 22px 0 6px; font-size: 19px; }
 .banner h2 { margin: 0 0 4px; font-size: 24px; color: #fff; }
 .banner p { margin: 0; opacity: .92; }
 .banner .btn { background: #fff; color: #312e81; border-color: #fff; }
-.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0; }
+.compare { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 16px 0; }
+.compare .card { flex: 0 1 560px; max-width: 100%; }
 .compare .card.make { border-top: 4px solid #6d28d9; }
-.compare .card.n8n { border-top: 4px solid #ea4b71; }
 .compare ul { margin: 8px 0 14px; padding-left: 20px; color: var(--muted); }
 .steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0; }
 .steps li { counter-increment: s; position: relative; padding: 10px 12px 10px 52px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); }

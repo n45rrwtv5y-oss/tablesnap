@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Scrape &amp; Sync Web Tables Automatically Every Day (No Code) | TableSnap</title>
-  <meta name="description" content="Step-by-step: fetch a web page every day, extract its HTML table and append the rows to Google Sheets with Make or n8n. No code. Includes a Make vs n8n comparison.">
+  <meta name="description" content="Step-by-step: fetch a web page every day, extract its HTML table and append the rows to Google Sheets with Make. No code, step by step.">
   <link rel="canonical" href="https://tablesnap.pages.dev/guide.html">
   <link rel="icon" type="image/png" href="favicon-32.png">
   <meta property="og:type" content="article">
   <meta property="og:title" content="How to Scrape &amp; Sync Web Tables Automatically Every Day (No Code)">
-  <meta property="og:description" content="Daily web table to Google Sheets sync with Make or n8n — step by step.">
+  <meta property="og:description" content="Daily web table to Google Sheets sync with Make — step by step.">
   <meta property="og:image" content="https://tablesnap.pages.dev/icon-128.png">
   <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to scrape and sync web tables automatically every day (no code)","description":"Fetch a web page on a schedule, extract its HTML table and append the rows to Google Sheets using Make or n8n.","step":[{"@type":"HowToStep","name":"Export a sample with TableSnap","text":"Use TableSnap to export the table once and confirm its structure and the column order."},{"@type":"HowToStep","name":"Schedule a daily trigger","text":"Create a scenario (Make) or workflow (n8n) that runs once a day."},{"@type":"HowToStep","name":"Fetch the page","text":"Add an HTTP GET request for the page URL."},{"@type":"HowToStep","name":"Extract the table rows","text":"Extract each table row with a CSS selector (n8n) or a text-parser pattern (Make)."},{"@type":"HowToStep","name":"Append rows to Google Sheets","text":"Map the cells to columns and add the rows to a Google Sheet with a date column."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to scrape and sync web tables automatically every day (no code)","description":"Fetch a web page on a schedule, extract its HTML table and append the rows to Google Sheets using Make.","step":[{"@type":"HowToStep","name":"Export a sample with TableSnap","text":"Use TableSnap to export the table once and confirm its structure and the column order."},{"@type":"HowToStep","name":"Schedule a daily trigger","text":"Create a Make scenario that runs once a day."},{"@type":"HowToStep","name":"Fetch the page","text":"Add an HTTP GET request for the page URL."},{"@type":"HowToStep","name":"Extract the table rows","text":"Extract each table row with a text-parser pattern in Make."},{"@type":"HowToStep","name":"Append rows to Google Sheets","text":"Map the cells to columns and add the rows to a Google Sheet with a date column."}]}</script>
 </head>
 <body>
 <header class="site">
@@ -30,8 +30,8 @@
   <div class="wrap narrow">
     <section class="hero left">
       <h1>How to scrape &amp; sync <em>web tables automatically</em> every day (no code)</h1>
-      <p class="lead ml0">Turn a table on a web page into a Google Sheet that refreshes itself every morning — with Make (visual drag &amp; drop) or n8n (self-hosted or cloud, developer-friendly).</p>
-      <p class="disclose">Disclosure: the Make and n8n links on this page are affiliate links. If you sign up through them TableSnap may earn a commission at no extra cost to you. We only recommend tools that fit this job.</p>
+      <p class="lead ml0">Turn a table on a web page into a Google Sheet that refreshes itself every morning — with Make, a visual drag &amp; drop automation tool.</p>
+      <p class="disclose">Disclosure: the Make links on this page are affiliate links. If you sign up through them TableSnap may earn a commission at no extra cost to you. We only recommend tools that fit this job.</p>
     </section>
 
     <section class="block" id="before">
@@ -39,31 +39,13 @@
       <ol class="steps">
         <li><strong>Export the table once with TableSnap.</strong> Use the <a data-install href="https://chromewebstore.google.com/" target="_blank" rel="noopener">Chrome extension</a> or the <a href="index.html">web converter</a> to check the columns, their order and the row count. Create a Google Sheet with the same header row.</li>
         <li><strong>Find a selector for the table.</strong> In Chrome, right-click the table → <em>Inspect</em>. Note something stable such as <code>table#prices</code> or <code>table.results</code>.</li>
-        <li><strong>Check that the table is in the page source.</strong> Open <code>view-source:</code> + the page URL and search for <code>&lt;table</code>. If you find it, the recipes below will work. If you don't, the table is drawn by JavaScript — look for an official export, API or feed instead.</li>
+        <li><strong>Check that the table is in the page source.</strong> Open <code>view-source:</code> + the page URL and search for <code>&lt;table</code>. If you find it, the recipe below will work. If you don't, the table is drawn by JavaScript — look for an official export, API or feed instead.</li>
       </ol>
       <div class="notice"><strong>Be a good citizen:</strong> scrape only data you may use, respect the site's terms and robots.txt, and keep the schedule gentle (once a day). Never bypass logins or captchas.</div>
     </section>
 
-    <section class="block" id="compare">
-      <h2>Make vs n8n at a glance</h2>
-      <table class="cmp">
-        <thead><tr><th></th><th>Make</th><th>n8n</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Style</th><td>Visual drag &amp; drop scenarios</td><td>Node-based workflows, optional Code node</td></tr>
-          <tr><th scope="row">Hosting</th><td>Hosted by Make</td><td>n8n Cloud, or self-host it</td></tr>
-          <tr><th scope="row">Best for</th><td>People who want to click, not code</td><td>People who want control and flexibility</td></tr>
-          <tr><th scope="row">Table extraction</th><td>Text parser (pattern matching)</td><td>HTML node with CSS selectors</td></tr>
-          <tr><th scope="row">Free option</th><td>Free plan (check current limits)</td><td>Self-host for free, or try n8n Cloud</td></tr>
-        </tbody>
-      </table>
-      <div class="cta-row">
-        <a class="btn make" data-aff="make" target="_blank" rel="noopener sponsored" href="https://www.make.com/en/register">Automate with Make</a>
-        <a class="btn n8n" data-aff="n8n" target="_blank" rel="noopener sponsored" href="https://n8n.io/cloud/">Automate with n8n</a>
-      </div>
-    </section>
-
     <section class="block" id="make">
-      <h2>Recipe A — Make (visual)</h2>
+      <h2>The recipe — Make (visual)</h2>
       <p>Goal: every day at 07:00, read the rows of a table and add them to Google Sheets. Module names can differ slightly between Make versions.</p>
       <ol class="steps">
         <li><strong>Create a scenario</strong> and set its schedule to run <em>once a day</em> (for example 07:00).</li>
@@ -75,31 +57,15 @@
         <li><strong>Run once</strong>, check the sheet, then switch the scenario <em>ON</em>.</li>
       </ol>
       <p><strong>Tip:</strong> cell values can contain leftover HTML tags (like <code>&lt;a …&gt;</code>). Add a <code>Text parser → Replace</code> with the pattern <code>&lt;[^&gt;]+&gt;</code> to strip them.</p>
-      <div class="cta-row"><a class="btn make" data-aff="make" target="_blank" rel="noopener sponsored" href="https://www.make.com/en/register">Start this recipe with Make</a></div>
-    </section>
-
-    <section class="block" id="n8n">
-      <h2>Recipe B — n8n (cloud or self-hosted)</h2>
-      <p>Same goal, built from nodes. n8n has a dedicated HTML node that understands CSS selectors, so it needs less pattern-matching than Make.</p>
-      <ol class="steps">
-        <li><strong>Add a <code>Schedule Trigger</code></strong> node: interval <em>Days</em>, once per day at the hour you want.</li>
-        <li><strong>Add an <code>HTTP Request</code></strong> node: method <code>GET</code>, URL = your page, response format <em>Text</em> (or <em>File</em>), so the HTML is available as <code>data</code>.</li>
-        <li><strong>Add an <code>HTML</code> node</strong> → operation <em>Extract HTML Content</em>. Source data <em>JSON</em>, JSON property <code>data</code>. Extraction value: key <code>row</code>, CSS selector <code>table#prices tbody tr</code>, return value <em>HTML</em>, and enable <em>Return Array</em>.</li>
-        <li><strong>Add a <code>Split Out</code></strong> node on the field <code>row</code> so you get one item per table row.</li>
-        <li><strong>Add a second <code>HTML</code> node</strong> (Extract HTML Content, source data JSON, property = the row field). Add one extraction value per column, for example <code>name</code> → <code>td:nth-child(1)</code> and <code>price</code> → <code>td:nth-child(2)</code>, return value <em>Text</em>.</li>
-        <li><strong>Add <code>Google Sheets → Append Row</code></strong>. Connect your Google credentials, choose the document and sheet, and map the columns. Add a date column with the expression <code>{{ $now.toFormat('yyyy-MM-dd') }}</code>.</li>
-        <li><strong>Execute the workflow once</strong>, check the sheet, then <em>Activate</em> the workflow.</li>
-      </ol>
-      <p><strong>Tip:</strong> prefer an upsert to avoid duplicates? Use <em>Append or Update Row</em> and choose a unique column (such as the name or ID) to match on.</p>
-      <div class="cta-row"><a class="btn n8n" data-aff="n8n" target="_blank" rel="noopener sponsored" href="https://n8n.io/cloud/">Start this recipe with n8n</a></div>
+      <div class="cta-row"><a class="btn make" data-aff="make" target="_blank" rel="noopener sponsored" href="https://www.make.com/en/register?pc=k123acpe3">Start this recipe with Make</a></div>
     </section>
 
     <section class="block" id="faq">
       <h2>FAQ</h2>
     <details><summary>Will this work on every website?</summary><p>It works on pages whose table is already in the HTML the server returns. Tables that are drawn by JavaScript after the page loads, pages behind a login, or pages that block automated requests will not show up with a plain HTTP request. If a site offers an official CSV/JSON export, an API or an RSS feed, use that instead — it is more reliable than scraping.</p></details>
     <details><summary>Is scraping allowed?</summary><p>Only collect data you are allowed to use. Check the site's terms of service and robots.txt, keep the schedule gentle (once a day is plenty) and never bypass logins, paywalls or captchas.</p></details>
-    <details><summary>Which should I pick, Make or n8n?</summary><p>Pick Make if you want a hosted, visual builder and no maintenance. Pick n8n if you like more control, want to self-host, or want to drop in a small Code node. The recipe below is nearly identical in both.</p></details>
-    <details><summary>What does this cost?</summary><p>Both tools have free options to experiment with (Make has a free plan, n8n can be self-hosted for free or tried on n8n Cloud). Limits and prices change, so check each site's pricing page before you commit.</p></details>
+    <details><summary>Do I need to know how to code?</summary><p>No. Make is a hosted, visual drag &amp; drop builder: you connect modules on a canvas and there is nothing to install or maintain.</p></details>
+    <details><summary>What does this cost?</summary><p>Make has a free plan you can use to experiment with. Limits and prices change, so check Make's pricing page before you commit.</p></details>
     </section>
 
     <section class="block">

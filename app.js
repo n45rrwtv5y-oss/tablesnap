@@ -7,7 +7,6 @@
   // ---- affiliate / install links come from config.js (used on every page) ----
   function wireLinks() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-aff='make']"), function (a) { if (C.AFFILIATE_MAKE_URL) a.href = C.AFFILIATE_MAKE_URL; });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-aff='n8n']"), function (a) { if (C.AFFILIATE_N8N_URL) a.href = C.AFFILIATE_N8N_URL; });
     Array.prototype.forEach.call(document.querySelectorAll("[data-install]"), function (a) { if (C.CHROME_STORE_URL) a.href = C.CHROME_STORE_URL; });
   }
   wireLinks();

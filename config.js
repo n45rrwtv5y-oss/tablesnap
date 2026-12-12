@@ -6,9 +6,6 @@ const TABLESNAP_CONFIG = Object.freeze({
   // Replace with your Make affiliate link
   AFFILIATE_MAKE_URL: "https://www.make.com/en/register?pc=k123acpe3",
 
-  // Replace with your n8n affiliate link
-  AFFILIATE_N8N_URL: "https://n8n.io/cloud/",
-
   // Public URL of this site once deployed (Cloudflare Pages / Vercel / GitHub Pages)
   WEB_TOOL_URL: "https://n45rrwtv5y-oss.github.io/tablesnap",
 
